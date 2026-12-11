@@ -1,0 +1,47 @@
+### Testovací požadavky pro server Loop
+### V Android Studiu / IntelliJ klikni na zelenou šipku vedle požadavku.
+### Pro cloudový server změň @host na adresu z Renderu (např. https://loop-xxxx.onrender.com).
+
+@host = http://localhost:8080
+
+### 1) Žije server?  → "OK"
+GET {{host}}/health
+
+### 2) Všechny příspěvky
+GET {{host}}/posts
+
+### 2b) BONUS: hledání a řazení
+GET {{host}}/posts?q=gradle&sort=likes
+
+### 3) Nový příspěvek
+POST {{host}}/posts
+Content-Type: application/json
+
+{
+  "author": "kotlin_kral",
+  "imageUrl": "https://picsum.photos/seed/requests-http/1080/1080",
+  "caption": "Poslaný z requests.http 🚀"
+}
+
+### 3b) Nevalidní požadavek → má vrátit 400
+POST {{host}}/posts
+Content-Type: application/json
+
+{ "tohle": "není příspěvek" }
+
+### 4) Lajk příspěvku s ID 1
+POST {{host}}/posts/1/like
+
+### 4b) Neexistující příspěvek → má vrátit 404
+POST {{host}}/posts/9999/like
+
+### 5) BONUS: Nahrání obrázku (cestu k souboru uprav podle sebe)
+POST {{host}}/upload
+Content-Type: multipart/form-data; boundary=LoopBoundary
+
+--LoopBoundary
+Content-Disposition: form-data; name="image"; filename="meme.jpg"
+Content-Type: image/jpeg
+
+< ./meme.jpg
+--LoopBoundary--

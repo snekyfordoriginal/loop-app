@@ -1,0 +1,20 @@
+# Gradle
+.gradle/
+build/
+.kotlin/
+
+# Android Studio / IntelliJ
+.idea/
+*.iml
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# Data serveru
+uploads/
+posts.json

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Barvy UI řeší Compose (ui/theme/Theme.kt). Tohle téma je jen pro okno aktivity. -->
+    <style name="Theme.Loop" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

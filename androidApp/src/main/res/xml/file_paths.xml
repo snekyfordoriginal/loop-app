@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Odpovídá složce context.cacheDir/camera – sem MediaHelper ukládá fotky z foťáku. -->
+    <cache-path
+        name="camera_images"
+        path="camera/" />
+</paths>

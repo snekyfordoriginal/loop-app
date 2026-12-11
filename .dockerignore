@@ -1,0 +1,11 @@
+androidApp
+**/build
+.gradle
+.idea
+.kotlin
+local.properties
+uploads
+server/uploads
+posts.json
+server/posts.json
+*.md
